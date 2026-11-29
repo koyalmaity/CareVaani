@@ -1,0 +1,40 @@
+/* Responsive layout for tablets and smartphones */
+
+@media (max-width: 960px) {
+  .home-grid,
+  .two-col-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .main-nav {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .app-header {
+    padding: 14px 16px;
+  }
+
+  .container {
+    padding: 14px;
+  }
+
+  .mic-button {
+    width: 175px;
+    height: 175px;
+  }
+
+  .chat-input-row {
+    flex-direction: column;
+  }
+
+  .big-select {
+    width: 100%;
+  }
+
+  .lang-choice-row {
+    grid-template-columns: 1fr;
+  }
+}
+
