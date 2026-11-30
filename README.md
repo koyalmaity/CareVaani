@@ -66,17 +66,18 @@ Browser (Vanilla HTML/CSS/JS + Web Speech API)
 ### Implemented Files
 - `frontend/`: `index.html`, `css/` (`style.css`, `dashboard.css`, `responsive.css`), `js/` (`app.js`, `api.js`, `voice-input.js`, `voice-output.js`, `language.js`, `medicines.js`, `tasks.js`, `appointments.js`, `emergency.js`, `family.js`, `settings.js`), `assets/carevaani-logo.svg`, `Dockerfile`, `nginx.conf`
 - `backend/app/`: `main.py`, `config.py`, `database.py`
+- `backend/app/engine/speech/`: Implemented `SpeechEngine`, `ProactiveEngine`, `KnowledgeBase`, `FasterWhisperSTT`/`MockSTT`, `GTTSProvider`/`Pyttsx3Provider`/`MockTTS`, `text_cleaner.py`, `elder_content.py`, `config.py`, `models.py`
+- `backend/app/engine/actions/`: Implemented `ActionEngine`, `ActionResult`, `medicine_actions.py`, `task_actions.py`, and `emergency_actions.py` (`call_emergency_contact`, `notify_family_call_request`)
 - `backend/app/models/`: All 15 entities (`User`, `Profile`, `HealthProfile`, `EmergencyContact`, `Medicine`, `MedicineSchedule`, `DoseLog`, `Task`, `Appointment`, `Conversation`, `Message`, `Alert`, `FamilyMember`, `AccessPermission`, `AuditLog`)
-- `backend/app/schemas/`, `backend/app/routers/`, `backend/app/services/`, `backend/app/notifications/`, `backend/app/scheduler/`, `backend/app/security/`
+- `backend/app/schemas/`, `backend/app/routers/` (including `voice_routes.py` for `/voice/*`), `backend/app/services/`, `backend/app/notifications/`, `backend/app/scheduler/`, `backend/app/security/`
 - `backend/alembic/`: Initial schema migration (`0001_initial_schema.py`)
 - `backend/tests/`: Complete `pytest` suite
 - `docker-compose.yml`, `.env.example`, `.gitignore`
 
-### Intentionally Empty Files (Reserved for Your Intelligence Engine)
-Every `.py` file inside `backend/app/engine/` is **0 bytes and completely empty**:
+### Intentionally Empty Files (Reserved for Remaining Intelligence Engine Modules)
+Every `.py` file inside the remaining 8 subpackages of `backend/app/engine/` (plus `engine/__init__.py`) is **0 bytes and completely empty**:
 - `backend/app/engine/__init__.py`
 - `backend/app/engine/orchestrator/` (`__init__.py`, `orchestrator.py`)
-- `backend/app/engine/speech/` (`__init__.py`, `speech_engine.py`, `speech_to_text.py`, `text_to_speech.py`)
 - `backend/app/engine/language/` (`__init__.py`, `language_engine.py`, `language_detection.py`, `translation.py`)
 - `backend/app/engine/intent/` (`__init__.py`, `intent_engine.py`, `intent_classifier.py`, `entity_extractor.py`)
 - `backend/app/engine/context/` (`__init__.py`, `context_engine.py`, `conversation_manager.py`, `memory_manager.py`)

@@ -4,560 +4,626 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CareVaani — Your Voice. Your Companion. Your Care.</title>
-  <link rel="icon" type="image/svg+xml" href="/assets/carevaani-logo.svg" />
-  <link rel="stylesheet" href="/css/style.css" />
-  <link rel="stylesheet" href="/css/dashboard.css" />
-  <link rel="stylesheet" href="/css/responsive.css" />
+  <link rel="icon" type="image/png" href="assets/carevaani-logo.png?v=20261130g" />
+  <link rel="stylesheet" href="css/style.css?v=20261130g" />
+  <link rel="stylesheet" href="css/dashboard.css?v=20261130g" />
+  <link rel="stylesheet" href="css/responsive.css?v=20261130g" />
 </head>
 <body>
-  <!-- Accessible Top Bar -->
-  <header class="app-header" role="banner">
-    <div class="header-brand">
-      <img src="/assets/carevaani-logo.svg" alt="CareVaani Logo" class="brand-logo" />
-      <div>
-        <h1 class="brand-title">CareVaani</h1>
-        <p class="brand-tagline" data-i18n="tagline">Your Voice. Your Companion. Your Care.</p>
-      </div>
-    </div>
-
-    <div class="header-controls">
-      <div class="language-control">
-        <label for="language-select" class="sr-only">Language</label>
-        <select id="language-select" class="big-select" aria-label="Select Language">
-          <option value="en-IN">English (India)</option>
-          <option value="hi-IN">हिन्दी (Hindi)</option>
-          <option value="mr-IN">मराठी (Marathi)</option>
-        </select>
-      </div>
-
-      <button type="button" id="open-settings-btn" class="btn btn-secondary header-btn" aria-label="Open Settings">
-        ⚙️ <span data-i18n="nav_settings">Settings</span>
-      </button>
-
-      <div id="user-badge" class="user-badge hidden">
-        <span id="header-user-name">User</span>
-        <button type="button" id="logout-btn" class="btn btn-outline btn-sm">Sign Out</button>
-      </div>
-    </div>
-  </header>
-
-  <!-- 4 Main Accessible Navigation Sections -->
-  <nav id="main-nav" class="main-nav hidden" aria-label="Primary Navigation">
-    <button type="button" class="nav-btn active" data-screen="home">
-      <span class="nav-icon">🏠</span>
-      <span data-i18n="nav_home">Home</span>
-    </button>
-    <button type="button" class="nav-btn" data-screen="medicines">
-      <span class="nav-icon">💊</span>
-      <span data-i18n="nav_medicines">Medicines</span>
-    </button>
-    <button type="button" class="nav-btn" data-screen="tasks">
-      <span class="nav-icon">📅</span>
-      <span data-i18n="nav_tasks">Tasks &amp; Visits</span>
-    </button>
-    <button type="button" class="nav-btn" data-screen="family">
-      <span class="nav-icon">👨‍👩‍👧</span>
-      <span data-i18n="nav_family">Family</span>
-    </button>
-  </nav>
-
-  <!-- Medical Disclaimer Banner -->
-  <div class="disclaimer-bar" role="note">
-    <strong data-i18n="disclaimer_prefix">Care Note:</strong>
-    <span data-i18n="disclaimer_text">CareVaani is a daily companion and is NOT a replacement for qualified medical professionals. In an emergency, call 112.</span>
-  </div>
-
-  <!-- Authentication Screen (starts with Account Login + Language Option) -->
-  <main id="auth-screen" class="container auth-container">
-    <section class="card auth-card">
+  <!-- AUTHENTICATION PAGES (Login First, Register without language selection) -->
+  <main id="auth-screen" class="auth-wrapper">
+    <section id="auth-card" class="card auth-card login-mode">
       <div class="auth-hero">
-        <img src="/assets/carevaani-logo.svg" alt="CareVaani" class="auth-logo" />
-        <h2 data-i18n="auth_welcome">Sign In to CareVaani</h2>
-        <p class="lead" data-i18n="auth_subtitle">Your voice-first daily companion. Choose your language and sign in.</p>
+        <img src="assets/carevaani-logo.png?v=20261130g" alt="CareVaani Logo" class="auth-logo" />
+        <h1 class="auth-brand-name">CareVaani</h1>
+        <p class="auth-tagline" data-i18n="tagline">Your Voice. Your Companion. Your Care.</p>
       </div>
 
-      <div class="auth-lang-box" role="group" aria-labelledby="choose-lang-label">
-        <label id="choose-lang-label" class="auth-lang-title" data-i18n="choose_language">Choose Your Language</label>
-        <div class="lang-choice-row">
-          <button type="button" class="lang-choice-btn active" data-lang-choice="en-IN">English (India)</button>
-          <button type="button" class="lang-choice-btn" data-lang-choice="hi-IN">हिन्दी (Hindi)</button>
-          <button type="button" class="lang-choice-btn" data-lang-choice="mr-IN">मराठी (Marathi)</button>
+      <!-- PAGE 1: LOGIN FIRST -->
+      <div id="page-login">
+        <h2 class="auth-heading" data-i18n="auth_welcome">Welcome Back — Login</h2>
+
+        <form id="login-form" class="stacked-form">
+          <label for="login-identifier" data-i18n="login_identifier">Email or Phone Number</label>
+          <input
+            type="text"
+            id="login-identifier"
+            required
+            autocomplete="username"
+            data-i18n-placeholder="login_identifier_ph"
+            placeholder="e.g., asha@example.com or +91-9876543210"
+          />
+
+          <label for="login-password" data-i18n="login_password">Password</label>
+          <div class="password-field">
+            <input
+              type="password"
+              id="login-password"
+              required
+              autocomplete="current-password"
+              data-i18n-placeholder="login_password_ph"
+              placeholder="Enter password"
+            />
+            <button type="button" id="toggle-login-pw" class="pw-toggle" data-i18n="show_pw" aria-label="Show password">
+              Show
+            </button>
+          </div>
+
+          <div class="auth-links-row">
+            <button type="button" id="open-forgot-btn" class="link-btn" data-i18n="forgot_pw">Forgot password?</button>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg" data-i18n="login_btn">Sign In</button>
+        </form>
+
+        <!-- Inline Forgot Password Helper -->
+        <div id="forgot-password-box" class="sub-card hidden">
+          <h3 data-i18n="forgot_heading">Reset Password Assistance</h3>
+          <form id="forgot-password-form" class="stacked-form">
+            <label for="forgot-identifier" data-i18n="forgot_identifier_label">Enter your Email or Phone Number</label>
+            <input type="text" id="forgot-identifier" required data-i18n-placeholder="forgot_identifier_ph" placeholder="e.g., asha@example.com" />
+            <div class="btn-row">
+              <button type="submit" class="btn btn-secondary" data-i18n="request_recovery_btn">Request Recovery</button>
+              <button type="button" id="close-forgot-btn" class="btn btn-outline" data-i18n="cancel_btn">Cancel</button>
+            </div>
+          </form>
+          <p id="forgot-feedback" class="helper-text"></p>
+        </div>
+
+        <div class="auth-footer-links">
+          <div class="auth-switch-row">
+            <span data-i18n="new_to_carevaani">New to CareVaani?</span>
+            <button type="button" id="go-register-btn" class="link-btn" data-i18n="create_account_btn">
+              Create Account
+            </button>
+          </div>
+          <div class="demo-btn-row">
+            <button type="button" id="demo-elder-btn" class="btn btn-outline btn-xs" data-i18n="demo_elder_btn">👵 Demo Elder</button>
+            <button type="button" id="demo-family-btn" class="btn btn-outline btn-xs" data-i18n="demo_family_btn">👨‍👩‍👧 Demo Family</button>
+          </div>
         </div>
       </div>
 
-      <div class="auth-tabs">
-        <button type="button" id="tab-login" class="tab-btn active" data-i18n="tab_login">Sign In</button>
-        <button type="button" id="tab-register" class="tab-btn" data-i18n="tab_register">Create Account</button>
+      <!-- PAGE 2: REGISTER (No language selection here; chosen right after login) -->
+      <div id="page-register" class="hidden">
+        <h2 class="auth-heading" data-i18n="register_heading">Create Your CareVaani Account</h2>
+
+        <form id="register-form" class="stacked-form">
+          <div class="two-col-mini">
+            <div>
+              <label for="reg-name" data-i18n="reg_name_label">Full Name *</label>
+              <input type="text" id="reg-name" required autocomplete="name" data-i18n-placeholder="reg_name_ph" placeholder="e.g., Asha Sharma" />
+            </div>
+            <div>
+              <label for="reg-age" data-i18n="reg_age_label">Age *</label>
+              <input type="number" id="reg-age" required min="18" max="120" data-i18n-placeholder="reg_age_ph" placeholder="65" />
+            </div>
+          </div>
+
+          <div class="two-col-mini">
+            <div>
+              <label for="reg-identifier" data-i18n="reg_identifier_label">Email or Phone Number *</label>
+              <input
+                type="text"
+                id="reg-identifier"
+                required
+                autocomplete="username"
+                data-i18n-placeholder="reg_identifier_ph"
+                placeholder="asha@example.com or 9876543210"
+              />
+            </div>
+            <div>
+              <label for="reg-role" data-i18n="reg_role_label">Account Type</label>
+              <select id="reg-role">
+                <option value="elder" data-i18n="role_elder">Senior / Elderly</option>
+                <option value="family" data-i18n="role_family">Family Caregiver</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="two-col-mini">
+            <div>
+              <label for="reg-password" data-i18n="reg_pw_label">Password * (6+ chars)</label>
+              <div class="password-field">
+                <input type="password" id="reg-password" required minlength="6" autocomplete="new-password" data-i18n-placeholder="reg_pw_ph" placeholder="Password" />
+                <button type="button" id="toggle-reg-pw" class="pw-toggle" data-i18n="show_pw" aria-label="Show password">
+                  Show
+                </button>
+              </div>
+            </div>
+            <div>
+              <label for="reg-confirm-password" data-i18n="reg_confirm_pw_label">Confirm Password *</label>
+              <div class="password-field">
+                <input type="password" id="reg-confirm-password" required minlength="6" autocomplete="new-password" data-i18n-placeholder="reg_confirm_pw_ph" placeholder="Confirm" />
+                <button type="button" id="toggle-reg-confirm-pw" class="pw-toggle" data-i18n="show_pw" aria-label="Show confirm password">
+                  Show
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg" data-i18n="create_account_submit">Create Account</button>
+        </form>
+
+        <div class="auth-switch-row">
+          <span data-i18n="already_account">Already have an account?</span>
+          <button type="button" id="go-login-btn" class="link-btn" data-i18n="login_link">Login</button>
+        </div>
       </div>
-
-      <form id="login-form" class="stacked-form">
-        <label for="login-language" data-i18n="choose_language">Language</label>
-        <select id="login-language">
-          <option value="en-IN">English (India)</option>
-          <option value="hi-IN">हिन्दी (Hindi)</option>
-          <option value="mr-IN">मराठी (Marathi)</option>
-        </select>
-
-        <label for="login-email" data-i18n="login_email">Email Address</label>
-        <input type="email" id="login-email" required placeholder="e.g., asha@example.com" />
-
-        <label for="login-password" data-i18n="login_password">Password</label>
-        <input type="password" id="login-password" required placeholder="Enter password" />
-
-        <button type="submit" class="btn btn-primary btn-lg" data-i18n="login_btn">Sign In</button>
-      </form>
-
-      <form id="register-form" class="stacked-form hidden">
-        <label for="reg-name">Full Name</label>
-        <input type="text" id="reg-name" required placeholder="e.g., Asha Sharma" />
-
-        <label for="reg-email">Email Address</label>
-        <input type="email" id="reg-email" required placeholder="e.g., asha@example.com" />
-
-        <label for="reg-password">Password (min 6 characters)</label>
-        <input type="password" id="reg-password" required minlength="6" placeholder="Create password" />
-
-        <label for="reg-role">Account Type</label>
-        <select id="reg-role">
-          <option value="elder">Senior / Elderly User</option>
-          <option value="family">Family Caregiver</option>
-        </select>
-
-        <label for="reg-language">Preferred Language</label>
-        <select id="reg-language">
-          <option value="en-IN">English (India)</option>
-          <option value="hi-IN">हिन्दी (Hindi)</option>
-          <option value="mr-IN">मराठी (Marathi)</option>
-        </select>
-
-        <button type="submit" class="btn btn-primary btn-lg">Create Account</button>
-      </form>
 
       <p id="auth-feedback" class="feedback-msg" role="alert"></p>
-
-      <hr class="divider" />
-
-      <div class="demo-quick-box">
-        <h3 data-i18n="demo_heading">Or Try Instant Demo (No API keys needed)</h3>
-        <div class="demo-btn-row">
-          <button type="button" id="demo-elder-btn" class="btn btn-outline btn-lg">
-            👵 Try as Elder (Asha Ji)
-          </button>
-          <button type="button" id="demo-family-btn" class="btn btn-outline btn-lg">
-            👨‍👩‍👧 Try as Family Member (Rohan)
-          </button>
-        </div>
-      </div>
     </section>
   </main>
 
-  <!-- Authenticated Application Workspace -->
-  <div id="app-workspace" class="container hidden">
-    <!-- Toast / Status Banner -->
-    <div id="app-toast" class="toast hidden" role="status" aria-live="polite"></div>
+  <!-- POST-LOGIN PREFERRED LANGUAGE SELECTION SCREEN -->
+  <main id="language-screen" class="auth-wrapper hidden" aria-label="Preferred Language Selection">
+    <section class="card auth-card lang-select-card">
+      <div class="auth-hero">
+        <img src="assets/carevaani-logo.png?v=20261130g" alt="CareVaani Logo" class="auth-logo" />
+        <h1 class="auth-brand-name" data-i18n="welcome_heading">Welcome to CareVaani!</h1>
+        <p class="auth-sublead" data-i18n="choose_lang_subtitle">Choose your preferred language to continue.</p>
+      </div>
 
-    <!-- SCREEN 1: HOME -->
-    <section id="screen-home" class="screen active">
-      <div class="welcome-banner card">
-        <div>
-          <h2 id="home-welcome-heading">Namaste!</h2>
-          <p id="home-welcome-sub" class="lead">Tap the large microphone button and speak in English, Hindi, or Marathi.</p>
-        </div>
-        <button type="button" id="home-sos-btn" class="btn btn-sos btn-xl" aria-label="Emergency SOS">
-          🚨 <span data-i18n="sos_button">EMERGENCY SOS</span>
+      <div class="lang-cards-grid post-login-lang-grid" role="radiogroup" aria-label="Preferred Language">
+        <button type="button" class="lang-card lang-card-lg active" data-session-lang="hi-IN" aria-checked="true" role="radio">
+          <span class="lang-flag">🇮🇳</span>
+          <span class="lang-name">Hindi — हिंदी</span>
+          <span class="lang-check">✓ Selected</span>
+        </button>
+        <button type="button" class="lang-card lang-card-lg" data-session-lang="mr-IN" aria-checked="false" role="radio">
+          <span class="lang-flag">🇮🇳</span>
+          <span class="lang-name">Marathi — मराठी</span>
+          <span class="lang-check">Select</span>
+        </button>
+        <button type="button" class="lang-card lang-card-lg" data-session-lang="en-IN" aria-checked="false" role="radio">
+          <span class="lang-flag">🇬🇧</span>
+          <span class="lang-name">English</span>
+          <span class="lang-check">Select</span>
         </button>
       </div>
 
-      <div class="home-grid">
-        <!-- Voice Companion Panel -->
-        <section class="card voice-panel" aria-label="Voice Companion">
-          <div class="voice-header">
-            <h3 data-i18n="voice_companion_title">Voice Companion (Demo Mode)</h3>
-            <div class="voice-states" aria-live="polite">
-              <span id="state-idle" class="state-pill active">Ready</span>
-              <span id="state-listening" class="state-pill">🎙️ Listening...</span>
-              <span id="state-thinking" class="state-pill">💭 Thinking...</span>
-              <span id="state-speaking" class="state-pill">🔊 Speaking...</span>
-            </div>
+      <button type="button" id="continue-lang-btn" class="btn btn-primary btn-xl continue-lang-btn" data-i18n="continue_btn">
+        Continue
+      </button>
+      <p id="lang-screen-feedback" class="feedback-msg" role="alert"></p>
+    </section>
+  </main>
+
+  <!-- AUTHENTICATED APPLICATION SHELL -->
+  <div id="app-shell" class="app-shell hidden">
+    <!-- Top Header -->
+    <header class="app-header" role="banner">
+      <div class="header-brand">
+        <img src="assets/carevaani-logo.png?v=20261130g" alt="CareVaani Logo" class="brand-logo" />
+        <div>
+          <span class="brand-title">CareVaani</span>
+          <p class="brand-tagline" data-i18n="tagline">Your Voice. Your Companion. Your Care.</p>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <button type="button" id="header-sos-btn" class="btn btn-sos btn-sm" aria-label="Emergency SOS">
+          🚨 <span data-i18n="sos_short">SOS 112</span>
+        </button>
+        <div class="user-badge">
+          <span id="header-user-name">User</span>
+          <button type="button" id="logout-btn" class="btn btn-outline btn-sm" data-i18n="sign_out_btn">Sign Out</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 7-Option Navigation Bar (Horizontal on Desktop, Fixed Bottom Bar on Mobile) -->
+    <nav id="main-nav" class="main-nav" aria-label="Primary Navigation">
+      <button type="button" class="nav-btn active" data-screen="home">
+        <span class="nav-icon">🏠</span>
+        <span class="nav-label" data-i18n="nav_home">Home</span>
+      </button>
+      <button type="button" class="nav-btn" data-screen="medicines">
+        <span class="nav-icon">💊</span>
+        <span class="nav-label" data-i18n="nav_medicines">Medicines</span>
+      </button>
+      <button type="button" class="nav-btn" data-screen="messages">
+        <span class="nav-icon">💬</span>
+        <span class="nav-label" data-i18n="nav_messages">Messages</span>
+      </button>
+      <button type="button" class="nav-btn" data-screen="tasks">
+        <span class="nav-icon">✅</span>
+        <span class="nav-label" data-i18n="nav_tasks">Tasks</span>
+      </button>
+      <button type="button" class="nav-btn" data-screen="appointments">
+        <span class="nav-icon">📅</span>
+        <span class="nav-label" data-i18n="nav_appointments">Appointments</span>
+      </button>
+      <button type="button" class="nav-btn" data-screen="family">
+        <span class="nav-icon">👨‍👩‍👧</span>
+        <span class="nav-label" data-i18n="nav_family">Family</span>
+      </button>
+      <button type="button" class="nav-btn" data-screen="settings">
+        <span class="nav-icon">⚙️</span>
+        <span class="nav-label" data-i18n="nav_settings">Profile</span>
+      </button>
+    </nav>
+
+    <!-- Main Page Area -->
+    <div id="app-workspace" class="workspace">
+      <div id="app-toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+      <!-- PAGE 3: HOME (Central Voice Assistant Only — Fits One Screen Without Scrolling) -->
+      <section id="screen-home" class="screen home-screen active" aria-label="Voice Assistant">
+        <div class="voice-center-stage">
+          <div class="voice-greeting">
+            <h1 id="home-welcome-heading">Namaste!</h1>
+            <p class="voice-subtitle" data-i18n="home_prompt">How can I help you today?</p>
           </div>
 
-          <div class="mic-stage">
-            <button type="button" id="mic-btn" class="mic-button" aria-pressed="false">
-              <span class="mic-icon">🎙️</span>
-              <span id="mic-btn-label" data-i18n="tap_to_speak">Tap to Speak</span>
-            </button>
-            <div class="btn-row">
-              <button type="button" id="speak-reminders-btn" class="btn btn-secondary">
-                <span data-i18n="speak_reminders">🔊 Read My Reminders</span>
-              </button>
-              <button type="button" id="stop-speaking-btn" class="btn btn-outline hidden">🔇 Stop Voice</button>
-              <button type="button" id="toggle-text-chat-btn" class="btn btn-outline btn-sm">
-                <span data-i18n="type_fallback_btn">⌨️ Type instead</span>
-              </button>
-            </div>
-          </div>
-
-          <p id="voice-support-note" class="helper-text"></p>
-
-          <!-- Optional Text Input Fallback (collapsed by default when voice is supported) -->
-          <form id="text-chat-form" class="chat-input-row hidden">
-            <label for="chat-text-input" class="sr-only">Type your message</label>
-            <input
-              type="text"
-              id="chat-text-input"
-              placeholder="Type your message here..."
-              autocomplete="off"
-            />
-            <button type="submit" class="btn btn-primary">Send</button>
-          </form>
-
-          <!-- One-Tap Voice Companion Prompts (Zero Typing) -->
-          <div class="quick-chips" aria-label="Quick Voice Prompts">
-            <button type="button" class="chip-btn" data-phrase="Hello CareVaani">👋 Say Namaste</button>
-            <button type="button" class="chip-btn" data-phrase="Mujhe subah 8 baje BP ki dawa yaad dilana">💊 BP Medicine Prompt</button>
-            <button type="button" class="chip-btn" data-phrase="Show my upcoming medicines">📋 My Medicines</button>
-            <button type="button" class="chip-btn" data-phrase="Show my tasks and appointments">📅 My Tasks</button>
-          </div>
-
-          <!-- Transcript & Assistant Response Area -->
-          <div class="transcript-box" id="transcript-box" aria-live="polite">
-            <p class="empty-note">Tap the microphone above to talk with CareVaani. Responses will be spoken aloud.</p>
-          </div>
-        </section>
-
-        <!-- Right Column: Upcoming Reminders & Voice/Tap Health Check -->
-        <aside class="home-sidebar">
-          <section class="card">
-            <div class="section-header">
-              <h3>💊 <span data-i18n="upcoming_meds">Upcoming Medicines</span></h3>
-              <button type="button" class="btn btn-sm btn-outline" data-goto="medicines">Manage</button>
-            </div>
-            <div id="home-meds-list" class="mini-list">
-              <p class="empty-note">Loading medicines...</p>
-            </div>
-          </section>
-
-          <section class="card">
-            <div class="section-header">
-              <h3>✅ <span data-i18n="upcoming_tasks">Upcoming Tasks</span></h3>
-              <button type="button" class="btn btn-sm btn-outline" data-goto="tasks">Manage</button>
-            </div>
-            <div id="home-tasks-list" class="mini-list">
-              <p class="empty-note">Loading tasks...</p>
-            </div>
-          </section>
-
-          <section class="card">
-            <h3>🩺 <span data-i18n="health_checkin">How Are You Feeling?</span></h3>
-            <p class="helper-text">Tap a symptom or speak—no typing needed:</p>
-            <div class="quick-chips">
-              <button type="button" class="chip-btn" data-symptom="Mild headache" data-severity="mild">🤕 Mild Headache</button>
-              <button type="button" class="chip-btn" data-symptom="Mild fever" data-severity="mild">🤒 Fever</button>
-              <button type="button" class="chip-btn" data-symptom="Feeling dizzy or weak" data-severity="moderate">😴 Dizzy / Weak</button>
-              <button type="button" class="chip-btn" data-symptom="Difficulty breathing" data-severity="severe">😮‍💨 Breathing Trouble</button>
-              <button type="button" class="chip-btn" data-symptom="Chest pain" data-severity="severe">❤️ Chest Pain</button>
-            </div>
-            <div class="btn-row">
-              <button type="button" id="speak-symptom-btn" class="btn btn-secondary">🎙️ Speak Symptom</button>
-              <button type="button" id="toggle-symptom-type-btn" class="btn btn-outline btn-sm">⌨️ Other</button>
-            </div>
-            <form id="health-guidance-form" class="stacked-form hidden" style="margin-top: 12px;">
-              <label for="symptom-input">Describe symptom</label>
-              <input type="text" id="symptom-input" required placeholder="e.g., mild headache" />
-              <label for="symptom-severity">How strong does it feel?</label>
-              <select id="symptom-severity">
-                <option value="mild">Mild</option>
-                <option value="moderate">Moderate</option>
-                <option value="severe">Severe (Urgent)</option>
-              </select>
-              <button type="submit" class="btn btn-secondary">Get Safe Guidance</button>
-            </form>
-            <div id="health-guidance-result" class="guidance-box hidden"></div>
-          </section>
-        </aside>
-      </div>
-    </section>
-
-    <!-- SCREEN 2: MEDICINES -->
-    <section id="screen-medicines" class="screen">
-      <div class="section-title-row">
-        <h2>💊 Medicine Reminders &amp; Schedule</h2>
-        <p class="helper-text">CareVaani never assumes dosage or automatically marks doses as taken. Always confirm after taking your medicine.</p>
-      </div>
-
-      <div class="two-col-grid">
-        <section class="card">
-          <h3 id="med-form-title">Add New Medicine</h3>
-          <form id="medicine-form" class="stacked-form">
-            <input type="hidden" id="med-edit-id" />
-            <label for="med-name">Medicine Name *</label>
-            <div class="chat-input-row">
-              <input type="text" id="med-name" required placeholder="e.g., Amlodipine" />
-              <button type="button" class="btn btn-outline btn-sm" data-dictate-target="med-name">🎙️ Speak</button>
-            </div>
-
-            <label for="med-dosage">Exact Dosage * (Required)</label>
-            <input type="text" id="med-dosage" required placeholder="e.g., 5 mg (1 tablet)" />
-            <div class="quick-chips">
-              <button type="button" class="chip-btn" data-fill-target="med-dosage" data-fill-value="1 tablet">1 tablet</button>
-              <button type="button" class="chip-btn" data-fill-target="med-dosage" data-fill-value="5 mg (1 tablet)">5 mg</button>
-              <button type="button" class="chip-btn" data-fill-target="med-dosage" data-fill-value="500 mg (1 tablet)">500 mg</button>
-            </div>
-
-            <label for="med-time">Reminder Time *</label>
-            <input type="time" id="med-time" required value="08:00" />
-            <div class="quick-chips">
-              <button type="button" class="chip-btn" data-fill-target="med-time" data-fill-value="08:00">🌅 08:00 Morning</button>
-              <button type="button" class="chip-btn" data-fill-target="med-time" data-fill-value="13:00">☀️ 13:00 Afternoon</button>
-              <button type="button" class="chip-btn" data-fill-target="med-time" data-fill-value="20:00">🌙 20:00 Night</button>
-            </div>
-
-            <label for="med-frequency">Schedule Frequency</label>
-            <select id="med-frequency">
-              <option value="daily">Every Day (Daily)</option>
-              <option value="twice_daily">Twice Daily</option>
-              <option value="weekly">Weekly</option>
-            </select>
-
-            <label for="med-instructions">Instructions (optional)</label>
-            <input type="text" id="med-instructions" placeholder="e.g., After breakfast with water" />
-
-            <div class="btn-row">
-              <button type="submit" class="btn btn-primary btn-lg" id="med-save-btn">Save Medicine</button>
-              <button type="button" class="btn btn-outline hidden" id="med-cancel-edit-btn">Cancel Edit</button>
-            </div>
-          </form>
-        </section>
-
-        <section class="card">
-          <h3>Your Medicines</h3>
-          <div id="medicines-list" class="card-list"></div>
-        </section>
-      </div>
-
-      <section class="card">
-        <h3>Recent Dose Confirmations &amp; Snoozes</h3>
-        <div id="dose-logs-list" class="card-list"></div>
-      </section>
-    </section>
-
-    <!-- SCREEN 3: TASKS & APPOINTMENTS -->
-    <section id="screen-tasks" class="screen">
-      <div class="section-title-row">
-        <h2>📅 Daily Tasks &amp; Doctor Visits</h2>
-      </div>
-
-      <div class="two-col-grid">
-        <!-- Tasks Column -->
-        <section class="card">
-          <h3 id="task-form-title">Add Daily Task</h3>
-          <form id="task-form" class="stacked-form">
-            <input type="hidden" id="task-edit-id" />
-            <label for="task-title">Task Title *</label>
-            <div class="chat-input-row">
-              <input type="text" id="task-title" required placeholder="e.g., Evening walk or pay electricity bill" />
-              <button type="button" class="btn btn-outline btn-sm" data-dictate-target="task-title">🎙️ Speak</button>
-            </div>
-            <div class="quick-chips">
-              <button type="button" class="chip-btn" data-fill-target="task-title" data-fill-value="Morning walk">🚶 Morning walk</button>
-              <button type="button" class="chip-btn" data-fill-target="task-title" data-fill-value="Drink 2 glasses of water">💧 Drink water</button>
-              <button type="button" class="chip-btn" data-fill-target="task-title" data-fill-value="Check blood pressure">🩺 Check BP</button>
-            </div>
-
-            <label for="task-desc">Notes</label>
-            <input type="text" id="task-desc" placeholder="Optional details" />
-
-            <label for="task-due">Due Date &amp; Time</label>
-            <input type="datetime-local" id="task-due" />
-
-            <div class="btn-row">
-              <button type="submit" class="btn btn-primary" id="task-save-btn">Save Task</button>
-              <button type="button" class="btn btn-outline hidden" id="task-cancel-edit-btn">Cancel</button>
-            </div>
-          </form>
-
-          <hr class="divider" />
-          <h3>Pending &amp; Completed Tasks</h3>
-          <div id="tasks-list" class="card-list"></div>
-        </section>
-
-        <!-- Appointments Column -->
-        <section class="card">
-          <h3 id="appt-form-title">Add Medical Appointment</h3>
-          <form id="appointment-form" class="stacked-form">
-            <input type="hidden" id="appt-edit-id" />
-            <label for="appt-title">Visit / Checkup Title *</label>
-            <input type="text" id="appt-title" required placeholder="e.g., Eye Checkup or BP Follow-up" />
-
-            <label for="appt-doctor">Doctor Name</label>
-            <input type="text" id="appt-doctor" placeholder="e.g., Dr. Deshmukh" />
-
-            <label for="appt-clinic">Clinic / Hospital</label>
-            <input type="text" id="appt-clinic" placeholder="e.g., City Care Clinic" />
-
-            <label for="appt-date">Appointment Date &amp; Time *</label>
-            <input type="datetime-local" id="appt-date" required />
-
-            <label for="appt-notes">Notes</label>
-            <input type="text" id="appt-notes" placeholder="e.g., Bring previous reports" />
-
-            <div class="btn-row">
-              <button type="submit" class="btn btn-secondary" id="appt-save-btn">Save Appointment</button>
-              <button type="button" class="btn btn-outline hidden" id="appt-cancel-edit-btn">Cancel</button>
-            </div>
-          </form>
-
-          <hr class="divider" />
-          <h3>Upcoming Appointments</h3>
-          <div id="appointments-list" class="card-list"></div>
-        </section>
-      </div>
-    </section>
-
-    <!-- SCREEN 4: FAMILY DASHBOARD -->
-    <section id="screen-family" class="screen">
-      <div class="section-title-row">
-        <h2>👨‍👩‍👧 Family Care Circle &amp; Privacy Consent</h2>
-        <p class="helper-text">Family members can only view data that the senior user explicitly allows.</p>
-      </div>
-
-      <!-- Elder View: Invite Family & Manage Consent -->
-      <div id="elder-family-controls" class="two-col-grid">
-        <section class="card">
-          <h3>Invite a Family Member</h3>
-          <form id="family-invite-form" class="stacked-form">
-            <label for="fam-name">Family Member Name *</label>
-            <input type="text" id="fam-name" required placeholder="e.g., Rohan Sharma" />
-
-            <label for="fam-email">Family Member Email *</label>
-            <input type="email" id="fam-email" required placeholder="e.g., rohan@example.com" />
-
-            <label for="fam-rel">Relationship</label>
-            <input type="text" id="fam-rel" value="Child" placeholder="Son, Daughter, Caregiver" />
-
-            <button type="submit" class="btn btn-primary">Send Family Invite</button>
-          </form>
-        </section>
-
-        <section class="card">
-          <h3>Who Can View My Information</h3>
-          <div id="family-members-list" class="card-list"></div>
-        </section>
-      </div>
-
-      <!-- Family Caregiver View: Join by Invite Code + View Permitted Dashboard -->
-      <div id="caregiver-family-view" class="stacked-section">
-        <section class="card">
-          <h3>Connect to an Elder Account</h3>
-          <form id="family-join-form" class="chat-input-row">
-            <input type="text" id="family-invite-code" required placeholder="Enter Invite Code (e.g., CV-A1B2C3D4)" />
-            <button type="submit" class="btn btn-primary">Connect</button>
-          </form>
-          <div id="connected-elders-list" class="quick-chips"></div>
-        </section>
-
-        <section id="family-dashboard-content" class="hidden">
-          <div class="dashboard-grid" id="family-dashboard-cards"></div>
-        </section>
-      </div>
-    </section>
-
-    <!-- SCREEN 5: SETTINGS (opened from Settings button in header) -->
-    <section id="screen-settings" class="screen">
-      <div class="section-title-row">
-        <h2>⚙️ Profile, Accessibility &amp; Emergency Contacts</h2>
-      </div>
-
-      <div class="two-col-grid">
-        <section class="card">
-          <h3>My Profile &amp; Preferences</h3>
-          <form id="profile-form" class="stacked-form">
-            <label for="prof-name">Full Name</label>
-            <input type="text" id="prof-name" required />
-
-            <label for="prof-lang">Preferred Language</label>
-            <select id="prof-lang">
+          <!-- Language Selector for Hindi, Marathi, English -->
+          <div class="home-lang-row">
+            <label for="language-select" class="sr-only">Language</label>
+            <select id="language-select" class="big-select" aria-label="Select Voice Language">
               <option value="en-IN">English (India)</option>
               <option value="hi-IN">हिन्दी (Hindi)</option>
               <option value="mr-IN">मराठी (Marathi)</option>
             </select>
+          </div>
 
-            <label for="prof-phone">Phone Number</label>
-            <input type="text" id="prof-phone" placeholder="+91-..." />
+          <!-- Central Microphone Button -->
+          <div class="mic-stage">
+            <button type="button" id="mic-btn" class="mic-button" aria-pressed="false">
+              <span class="mic-icon">🎙️</span>
+            </button>
+            <p id="mic-btn-label" class="mic-caption" data-i18n="tap_to_speak">Tap to Speak</p>
 
-            <label for="prof-city">City</label>
-            <input type="text" id="prof-city" placeholder="e.g., Pune" />
+            <div class="voice-mini-actions">
+              <button type="button" id="replay-voice-btn" class="btn btn-outline btn-sm hidden" data-i18n="hear_again_btn">🔁 Hear Again</button>
+              <button type="button" id="stop-speaking-btn" class="btn btn-outline btn-sm hidden" data-i18n="stop_btn">🔇 Stop</button>
+              <button type="button" id="toggle-text-chat-btn" class="btn btn-outline btn-sm" data-i18n="type_fallback_btn">
+                ⌨️ Type instead
+              </button>
+            </div>
+          </div>
 
-            <label for="prof-voice-speed">Speaking Voice Speed</label>
-            <input type="range" id="prof-voice-speed" min="0.7" max="1.2" step="0.05" value="0.95" />
+          <p id="voice-support-note" class="helper-text voice-note"></p>
 
-            <label class="checkbox-row">
-              <input type="checkbox" id="prof-high-contrast" />
-              <span>Enable High Contrast Mode</span>
-            </label>
-            <label class="checkbox-row">
-              <input type="checkbox" id="prof-notify-meds" checked />
-              <span>Medicine Reminders</span>
-            </label>
-            <label class="checkbox-row">
-              <input type="checkbox" id="prof-notify-tasks" checked />
-              <span>Task &amp; Appointment Reminders</span>
-            </label>
-            <label class="checkbox-row">
-              <input type="checkbox" id="prof-notify-sos" checked />
-              <span>Notify Family Contacts on Emergency SOS</span>
-            </label>
-
-            <button type="submit" class="btn btn-primary">Save Preferences</button>
+          <!-- Optional Text Fallback (Hidden by default when voice is available) -->
+          <form id="text-chat-form" class="chat-input-row hidden">
+            <label for="chat-text-input" class="sr-only">Type your message</label>
+            <input type="text" id="chat-text-input" data-i18n-placeholder="chat_input_ph" placeholder="Type your message here..." autocomplete="off" />
+            <button type="submit" class="btn btn-primary" data-i18n="send_btn">Send</button>
           </form>
-        </section>
+
+          <!-- Compact Assistant Response / Transcript Area -->
+          <div class="transcript-box compact-transcript" id="transcript-box" aria-live="polite">
+            <p class="empty-note" data-i18n="assistant_placeholder">
+              Tap the microphone and speak in English, Hindi, or Marathi.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 4: MEDICINES -->
+      <section id="screen-medicines" class="screen">
+        <div class="page-header-bar">
+          <h2>💊 Medicine Reminders &amp; Schedules</h2>
+          <p class="helper-text">CareVaani never assumes dosage or automatically marks doses as taken. Always confirm after taking your medicine.</p>
+        </div>
+
+        <div class="two-col-grid">
+          <section class="card">
+            <h3 id="med-form-title">Add New Medicine</h3>
+            <form id="medicine-form" class="stacked-form">
+              <input type="hidden" id="med-edit-id" />
+              <label for="med-name">Medicine Name *</label>
+              <div class="chat-input-row">
+                <input type="text" id="med-name" required placeholder="e.g., Amlodipine" />
+                <button type="button" class="btn btn-outline btn-sm" data-dictate-target="med-name">🎙️ Speak</button>
+              </div>
+
+              <label for="med-dosage">Exact Dosage * (Required)</label>
+              <input type="text" id="med-dosage" required placeholder="e.g., 5 mg (1 tablet)" />
+              <div class="quick-chips">
+                <button type="button" class="chip-btn" data-fill-target="med-dosage" data-fill-value="1 tablet">1 tablet</button>
+                <button type="button" class="chip-btn" data-fill-target="med-dosage" data-fill-value="5 mg (1 tablet)">5 mg</button>
+                <button type="button" class="chip-btn" data-fill-target="med-dosage" data-fill-value="500 mg (1 tablet)">500 mg</button>
+              </div>
+
+              <label for="med-time">Reminder Time *</label>
+              <input type="time" id="med-time" required value="08:00" />
+              <div class="quick-chips">
+                <button type="button" class="chip-btn" data-fill-target="med-time" data-fill-value="08:00">🌅 08:00</button>
+                <button type="button" class="chip-btn" data-fill-target="med-time" data-fill-value="13:00">☀️ 13:00</button>
+                <button type="button" class="chip-btn" data-fill-target="med-time" data-fill-value="20:00">🌙 20:00</button>
+              </div>
+
+              <label for="med-frequency">Schedule Frequency</label>
+              <select id="med-frequency">
+                <option value="daily">Every Day (Daily)</option>
+                <option value="twice_daily">Twice Daily</option>
+                <option value="weekly">Weekly</option>
+              </select>
+
+              <label for="med-instructions">Instructions (optional)</label>
+              <input type="text" id="med-instructions" placeholder="e.g., After breakfast with water" />
+
+              <div class="btn-row">
+                <button type="submit" class="btn btn-primary btn-lg" id="med-save-btn">Save Medicine</button>
+                <button type="button" class="btn btn-outline hidden" id="med-cancel-edit-btn">Cancel Edit</button>
+              </div>
+            </form>
+          </section>
+
+          <section class="card">
+            <h3>Your Medicines</h3>
+            <div id="medicines-list" class="card-list"></div>
+          </section>
+        </div>
 
         <section class="card">
-          <h3>Emergency Contacts</h3>
-          <form id="emergency-contact-form" class="stacked-form">
-            <label for="ec-name">Contact Name *</label>
-            <input type="text" id="ec-name" required placeholder="e.g., Rohan Sharma" />
-
-            <label for="ec-rel">Relationship</label>
-            <input type="text" id="ec-rel" value="Family" />
-
-            <label for="ec-phone">Phone Number *</label>
-            <input type="text" id="ec-phone" required placeholder="+91-98..." />
-
-            <label class="checkbox-row">
-              <input type="checkbox" id="ec-primary" />
-              <span>Primary Emergency Contact</span>
-            </label>
-
-            <button type="submit" class="btn btn-secondary">Add Emergency Contact</button>
-          </form>
-          <hr class="divider" />
-          <div id="emergency-contacts-list" class="card-list"></div>
+          <h3>Recent Dose Confirmations &amp; Snoozes</h3>
+          <div id="dose-logs-list" class="card-list"></div>
         </section>
-      </div>
-
-      <section class="card">
-        <h3>Health Profile Summary (Optional)</h3>
-        <form id="health-profile-form" class="two-col-grid">
-          <div class="stacked-form">
-            <label for="hp-blood">Blood Group</label>
-            <input type="text" id="hp-blood" placeholder="e.g., O+" />
-            <label for="hp-allergies">Allergies</label>
-            <input type="text" id="hp-allergies" placeholder="e.g., Penicillin" />
-          </div>
-          <div class="stacked-form">
-            <label for="hp-conditions">Chronic Conditions</label>
-            <input type="text" id="hp-conditions" placeholder="e.g., Mild Hypertension" />
-            <label for="hp-doctor">Primary Doctor &amp; Phone</label>
-            <input type="text" id="hp-doctor" placeholder="Dr. Name" />
-            <input type="text" id="hp-doctor-phone" placeholder="Doctor Phone" />
-          </div>
-          <div>
-            <button type="submit" class="btn btn-primary">Save Health Profile</button>
-          </div>
-        </form>
       </section>
-    </section>
+
+      <!-- PAGE 5: MESSAGES (Conversation History) -->
+      <section id="screen-messages" class="screen">
+        <div class="page-header-bar">
+          <h2>💬 Messages &amp; Conversation History</h2>
+          <p class="helper-text">Review your previous conversations with CareVaani and listen to past replies anytime.</p>
+        </div>
+
+        <div class="two-col-grid">
+          <section class="card">
+            <h3>Past Sessions</h3>
+            <div id="conversations-list" class="card-list">
+              <p class="empty-note">Loading conversations...</p>
+            </div>
+          </section>
+
+          <section class="card">
+            <h3 id="conversation-detail-title">Conversation Messages</h3>
+            <div id="conversation-messages" class="card-list">
+              <p class="empty-note">Select a conversation to view messages.</p>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- PAGE 6: TASKS -->
+      <section id="screen-tasks" class="screen">
+        <div class="page-header-bar">
+          <h2>✅ Daily Tasks &amp; Reminders</h2>
+        </div>
+
+        <div class="two-col-grid">
+          <section class="card">
+            <h3 id="task-form-title">Add Daily Task</h3>
+            <form id="task-form" class="stacked-form">
+              <input type="hidden" id="task-edit-id" />
+              <label for="task-title">Task Title *</label>
+              <div class="chat-input-row">
+                <input type="text" id="task-title" required placeholder="e.g., Evening walk or pay electricity bill" />
+                <button type="button" class="btn btn-outline btn-sm" data-dictate-target="task-title">🎙️ Speak</button>
+              </div>
+              <div class="quick-chips">
+                <button type="button" class="chip-btn" data-fill-target="task-title" data-fill-value="Morning walk">🚶 Morning walk</button>
+                <button type="button" class="chip-btn" data-fill-target="task-title" data-fill-value="Drink 2 glasses of water">💧 Drink water</button>
+                <button type="button" class="chip-btn" data-fill-target="task-title" data-fill-value="Check blood pressure">🩺 Check BP</button>
+              </div>
+
+              <label for="task-desc">Notes (optional)</label>
+              <input type="text" id="task-desc" placeholder="Optional details" />
+
+              <label for="task-due">Due Date &amp; Time</label>
+              <input type="datetime-local" id="task-due" />
+
+              <div class="btn-row">
+                <button type="submit" class="btn btn-primary" id="task-save-btn">Save Task</button>
+                <button type="button" class="btn btn-outline hidden" id="task-cancel-edit-btn">Cancel</button>
+              </div>
+            </form>
+          </section>
+
+          <section class="card">
+            <h3>Pending &amp; Completed Tasks</h3>
+            <div id="tasks-list" class="card-list"></div>
+          </section>
+        </div>
+      </section>
+
+      <!-- PAGE 7: APPOINTMENTS -->
+      <section id="screen-appointments" class="screen">
+        <div class="page-header-bar">
+          <h2>📅 Doctor Appointments</h2>
+        </div>
+
+        <div class="two-col-grid">
+          <section class="card">
+            <h3 id="appt-form-title">Add Medical Appointment</h3>
+            <form id="appointment-form" class="stacked-form">
+              <input type="hidden" id="appt-edit-id" />
+              <label for="appt-title">Visit / Checkup Title *</label>
+              <input type="text" id="appt-title" required placeholder="e.g., Eye Checkup or BP Follow-up" />
+
+              <label for="appt-doctor">Doctor Name</label>
+              <input type="text" id="appt-doctor" placeholder="e.g., Dr. Deshmukh" />
+
+              <label for="appt-clinic">Clinic / Hospital</label>
+              <input type="text" id="appt-clinic" placeholder="e.g., City Care Clinic" />
+
+              <label for="appt-date">Appointment Date &amp; Time *</label>
+              <input type="datetime-local" id="appt-date" required />
+
+              <label for="appt-notes">Notes</label>
+              <input type="text" id="appt-notes" placeholder="e.g., Bring previous reports" />
+
+              <div class="btn-row">
+                <button type="submit" class="btn btn-secondary" id="appt-save-btn">Save Appointment</button>
+                <button type="button" class="btn btn-outline hidden" id="appt-cancel-edit-btn">Cancel</button>
+              </div>
+            </form>
+          </section>
+
+          <section class="card">
+            <h3>Upcoming &amp; Past Appointments</h3>
+            <div id="appointments-list" class="card-list"></div>
+          </section>
+        </div>
+      </section>
+
+      <!-- PAGE 8: FAMILY -->
+      <section id="screen-family" class="screen">
+        <div class="page-header-bar">
+          <h2>👨‍👩‍👧 Family Dashboard &amp; Emergency Contacts</h2>
+          <p class="helper-text">Family members can only view information that the senior user explicitly permits.</p>
+        </div>
+
+        <div id="elder-family-controls" class="two-col-grid">
+          <section class="card">
+            <h3>Invite a Family Member</h3>
+            <form id="family-invite-form" class="stacked-form">
+              <label for="fam-name">Family Member Name *</label>
+              <input type="text" id="fam-name" required placeholder="e.g., Rohan Sharma" />
+
+              <label for="fam-email">Family Member Email *</label>
+              <input type="email" id="fam-email" required placeholder="e.g., rohan@example.com" />
+
+              <label for="fam-rel">Relationship</label>
+              <input type="text" id="fam-rel" value="Child" placeholder="Son, Daughter, Caregiver" />
+
+              <button type="submit" class="btn btn-primary">Send Family Invite</button>
+            </form>
+          </section>
+
+          <section class="card">
+            <h3>Who Can View My Information</h3>
+            <div id="family-members-list" class="card-list"></div>
+          </section>
+        </div>
+
+        <div id="caregiver-family-view" class="stacked-section">
+          <section class="card">
+            <h3>Connect to an Elder Account</h3>
+            <form id="family-join-form" class="chat-input-row">
+              <input type="text" id="family-invite-code" required placeholder="Enter Invite Code (e.g., CV-A1B2C3D4)" />
+              <button type="submit" class="btn btn-primary">Connect</button>
+            </form>
+            <div id="connected-elders-list" class="quick-chips"></div>
+          </section>
+
+          <section id="family-dashboard-content" class="hidden">
+            <div class="dashboard-grid" id="family-dashboard-cards"></div>
+          </section>
+        </div>
+
+        <section class="card">
+          <div class="section-header">
+            <h3>🚨 Emergency Contacts &amp; SOS</h3>
+            <button type="button" id="family-sos-btn" class="btn btn-sos btn-sm">🚨 Trigger Emergency SOS</button>
+          </div>
+          <div id="family-emergency-contacts-view" class="card-list"></div>
+        </section>
+      </section>
+
+      <!-- PAGE 9: PROFILE / SETTINGS -->
+      <section id="screen-settings" class="screen">
+        <div class="page-header-bar">
+          <h2>⚙️ Profile, Language &amp; Preferences</h2>
+        </div>
+
+        <div class="two-col-grid">
+          <section class="card">
+            <h3>My Profile &amp; Notification Preferences</h3>
+            <form id="profile-form" class="stacked-form">
+              <label for="prof-name">Full Name</label>
+              <input type="text" id="prof-name" required />
+
+              <label for="prof-lang">Preferred Language</label>
+              <select id="prof-lang">
+                <option value="en-IN">English (India)</option>
+                <option value="hi-IN">हिन्दी (Hindi)</option>
+                <option value="mr-IN">मराठी (Marathi)</option>
+              </select>
+
+              <label for="prof-phone">Phone Number</label>
+              <input type="text" id="prof-phone" placeholder="+91-..." />
+
+              <label for="prof-city">City</label>
+              <input type="text" id="prof-city" placeholder="e.g., Pune" />
+
+              <label for="prof-voice-speed">Speaking Voice Speed</label>
+              <input type="range" id="prof-voice-speed" min="0.7" max="1.2" step="0.05" value="0.93" />
+
+              <label class="checkbox-row">
+                <input type="checkbox" id="prof-high-contrast" />
+                <span>Enable High Contrast Mode</span>
+              </label>
+              <label class="checkbox-row">
+                <input type="checkbox" id="prof-notify-meds" checked />
+                <span>Medicine Reminders</span>
+              </label>
+              <label class="checkbox-row">
+                <input type="checkbox" id="prof-notify-tasks" checked />
+                <span>Task &amp; Appointment Reminders</span>
+              </label>
+              <label class="checkbox-row">
+                <input type="checkbox" id="prof-notify-sos" checked />
+                <span>Notify Family Contacts on Emergency SOS</span>
+              </label>
+
+              <button type="submit" class="btn btn-primary">Save Preferences</button>
+            </form>
+          </section>
+
+          <section class="card">
+            <h3>Emergency Contacts</h3>
+            <form id="emergency-contact-form" class="stacked-form">
+              <label for="ec-name">Contact Name *</label>
+              <input type="text" id="ec-name" required placeholder="e.g., Rohan Sharma" />
+
+              <label for="ec-rel">Relationship</label>
+              <input type="text" id="ec-rel" value="Family" />
+
+              <label for="ec-phone">Phone Number *</label>
+              <input type="text" id="ec-phone" required placeholder="+91-98..." />
+
+              <label class="checkbox-row">
+                <input type="checkbox" id="ec-primary" />
+                <span>Primary Emergency Contact</span>
+              </label>
+
+              <button type="submit" class="btn btn-secondary">Add Emergency Contact</button>
+            </form>
+            <hr class="divider" />
+            <div id="emergency-contacts-list" class="card-list"></div>
+          </section>
+        </div>
+
+        <section class="card">
+          <h3>Health Profile Summary (Optional)</h3>
+          <form id="health-profile-form" class="two-col-grid">
+            <div class="stacked-form">
+              <label for="hp-blood">Blood Group</label>
+              <input type="text" id="hp-blood" placeholder="e.g., O+" />
+              <label for="hp-allergies">Allergies</label>
+              <input type="text" id="hp-allergies" placeholder="e.g., Penicillin" />
+            </div>
+            <div class="stacked-form">
+              <label for="hp-conditions">Chronic Conditions</label>
+              <input type="text" id="hp-conditions" placeholder="e.g., Mild Hypertension" />
+              <label for="hp-doctor">Primary Doctor &amp; Phone</label>
+              <input type="text" id="hp-doctor" placeholder="Dr. Name" />
+              <input type="text" id="hp-doctor-phone" placeholder="Doctor Phone" />
+            </div>
+            <div>
+              <button type="submit" class="btn btn-primary">Save Health Profile</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="card disclaimer-card" role="note">
+          <strong>Medical Disclaimer:</strong> CareVaani is a daily companion and is NOT a replacement for qualified medical professionals. In an emergency, call <strong>112</strong>.
+        </section>
+      </section>
+    </div>
   </div>
 
   <!-- EMERGENCY SOS OVERLAY MODAL -->
@@ -580,17 +646,17 @@
     </div>
   </div>
 
-  <script src="/js/api.js"></script>
-  <script src="/js/language.js"></script>
-  <script src="/js/voice-output.js"></script>
-  <script src="/js/voice-input.js"></script>
-  <script src="/js/emergency.js"></script>
-  <script src="/js/medicines.js"></script>
-  <script src="/js/tasks.js"></script>
-  <script src="/js/appointments.js"></script>
-  <script src="/js/family.js"></script>
-  <script src="/js/settings.js"></script>
-  <script src="/js/app.js"></script>
+  <script src="js/api.js?v=20261130g"></script>
+  <script src="js/language.js?v=20261130g"></script>
+  <script src="js/voice-output.js?v=20261130g"></script>
+  <script src="js/voice-input.js?v=20261130g"></script>
+  <script src="js/emergency.js?v=20261130g"></script>
+  <script src="js/medicines.js?v=20261130g"></script>
+  <script src="js/messages.js?v=20261130g"></script>
+  <script src="js/tasks.js?v=20261130g"></script>
+  <script src="js/appointments.js?v=20261130g"></script>
+  <script src="js/family.js?v=20261130g"></script>
+  <script src="js/settings.js?v=20261130g"></script>
+  <script src="js/app.js?v=20261130g"></script>
 </body>
 </html>
-

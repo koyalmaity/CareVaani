@@ -26,11 +26,10 @@ window.CareVaaniSettings = (() => {
       document.getElementById("prof-notify-sos").checked = Boolean(profile.notify_family_on_sos);
 
       document.body.classList.toggle("high-contrast", Boolean(profile.high_contrast));
-      if (profile.preferred_language && !sessionStorage.getItem("carevaani_login_lang_override")) {
+      if (profile.preferred_language) {
         window.CareVaaniLang.setLanguage(profile.preferred_language);
       }
-      sessionStorage.removeItem("carevaani_login_lang_override");
-      window.CareVaaniVoiceOutput.setRate(profile.voice_speed ?? 0.95);
+      window.CareVaaniVoiceOutput.setRate(profile.voice_speed ?? 0.93);
     }
 
     if (hp) {
@@ -46,9 +45,27 @@ window.CareVaaniSettings = (() => {
 
   function renderContacts(contacts) {
     const container = document.getElementById("emergency-contacts-list");
+    const familyView = document.getElementById("family-emergency-contacts-view");
+    const emptyHtml = `<p class="empty-note">No emergency contacts added yet.</p>`;
+
+    if (familyView) {
+      familyView.innerHTML = !contacts.length
+        ? emptyHtml
+        : contacts
+            .map(
+              (c) => `
+              <div class="item-card">
+                <div class="item-title">${escapeHtml(c.name)} ${c.is_primary ? "⭐ Primary" : ""}</div>
+                <div class="item-meta">${escapeHtml(c.relationship_label)} • ${escapeHtml(c.phone)}</div>
+              </div>
+            `
+            )
+            .join("");
+    }
+
     if (!container) return;
     if (!contacts.length) {
-      container.innerHTML = `<p class="empty-note">No emergency contacts added yet.</p>`;
+      container.innerHTML = emptyHtml;
       return;
     }
     container.innerHTML = contacts
@@ -101,10 +118,33 @@ window.CareVaaniSettings = (() => {
             notify_family_on_sos: document.getElementById("prof-notify-sos").checked,
           });
           document.body.classList.toggle("high-contrast", highContrast);
+          window.CareVaaniVoiceInput.stop();
+          window.CareVaaniVoiceOutput.stop();
           window.CareVaaniLang.setLanguage(lang);
           window.CareVaaniVoiceOutput.setRate(speed);
           window.CareVaaniApp.refreshHeaderUser();
-          window.CareVaaniApp.toast("Settings saved!");
+          window.CareVaaniApp.toast(window.CareVaaniLang.t("settings_saved", "Settings saved!"));
+        } catch (err) {
+          window.CareVaaniApp.toast(err.message, true);
+        }
+      });
+    }
+
+    const profLangSelect = document.getElementById("prof-lang");
+    if (profLangSelect) {
+      profLangSelect.addEventListener("change", async () => {
+        const newLang = profLangSelect.value;
+        window.CareVaaniVoiceInput.stop();
+        window.CareVaaniVoiceOutput.stop();
+        window.CareVaaniLang.setLanguage(newLang);
+        try {
+          await window.CareVaaniAPI.put("/api/users/profile", { preferred_language: newLang });
+          const cfg = window.CareVaaniLang.getConfig(newLang);
+          window.CareVaaniApp.toast(
+            window.CareVaaniLang.t("lang_updated_toast", "Language switched to {lang}.", {
+              lang: cfg.label,
+            })
+          );
         } catch (err) {
           window.CareVaaniApp.toast(err.message, true);
         }

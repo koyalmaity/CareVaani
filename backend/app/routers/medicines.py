@@ -19,6 +19,7 @@ from app.schemas.medicine import (
 )
 from app.security.authentication import get_current_user
 from app.services import medicine_service
+from app.services.proactive_sync import sync_user_proactive
 
 router = APIRouter(prefix="/api/medicines", tags=["Medicines"])
 
@@ -53,7 +54,9 @@ def create_medicine(
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
-    return medicine_service.create_medicine(db, current_user.id, payload)
+    med = medicine_service.create_medicine(db, current_user.id, payload)
+    sync_user_proactive(db, current_user.id)
+    return med
 
 
 @router.put("/{medicine_id}", response_model=MedicineOut)

@@ -12,6 +12,7 @@ from app.models.user import User
 from app.schemas.appointment import AppointmentCreate, AppointmentOut, AppointmentUpdate
 from app.security.authentication import get_current_user
 from app.services import appointment_service
+from app.services.proactive_sync import sync_user_proactive
 
 router = APIRouter(prefix="/api/appointments", tags=["Appointments"])
 
@@ -31,7 +32,9 @@ def create_appointment(
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
-    return appointment_service.create_appointment(db, current_user.id, payload)
+    appt = appointment_service.create_appointment(db, current_user.id, payload)
+    sync_user_proactive(db, current_user.id)
+    return appt
 
 
 @router.put("/{appointment_id}", response_model=AppointmentOut)

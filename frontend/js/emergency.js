@@ -62,10 +62,14 @@ window.CareVaaniEmergency = (() => {
   }
 
   function init() {
-    const sosBtn = document.getElementById("home-sos-btn");
+    const headerSosBtn = document.getElementById("header-sos-btn");
+    const familySosBtn = document.getElementById("family-sos-btn");
     const closeBtn = document.getElementById("close-sos-modal-btn");
-    if (sosBtn) {
-      sosBtn.addEventListener("click", () => triggerSOS("Emergency SOS button pressed on Home Screen"));
+    if (headerSosBtn) {
+      headerSosBtn.addEventListener("click", () => triggerSOS("Emergency SOS button pressed from header"));
+    }
+    if (familySosBtn) {
+      familySosBtn.addEventListener("click", () => triggerSOS("Emergency SOS button pressed from Family page"));
     }
     if (closeBtn) {
       closeBtn.addEventListener("click", hideEmergencyModal);

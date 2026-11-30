@@ -5,31 +5,52 @@ from __future__ import annotations
 from datetime import datetime
 from typing import Literal, Optional
 
-from pydantic import BaseModel, ConfigDict, EmailStr, Field
+from pydantic import BaseModel, ConfigDict, EmailStr, Field, model_validator
 
 SupportedLanguage = Literal["en-IN", "hi-IN", "mr-IN"]
 UserRole = Literal["elder", "family"]
 
 
 class UserRegister(BaseModel):
-    email: EmailStr
+    email: Optional[EmailStr] = None
+    identifier: Optional[str] = Field(default=None, max_length=255)
     full_name: str = Field(..., min_length=2, max_length=150)
     password: str = Field(..., min_length=6, max_length=128)
     role: UserRole = "elder"
     preferred_language: SupportedLanguage = "en-IN"
     phone: Optional[str] = Field(default=None, max_length=32)
+    age: Optional[int] = Field(default=None, ge=18, le=120)
+
+    @model_validator(mode="after")
+    def check_contact(self):
+        if not self.email and not (self.identifier and self.identifier.strip()) and not (
+            self.phone and self.phone.strip()
+        ):
+            raise ValueError("Please provide an email address or phone number.")
+        return self
 
 
 class UserLogin(BaseModel):
-    email: EmailStr
+    email: Optional[EmailStr] = None
+    identifier: Optional[str] = Field(default=None, max_length=255)
     password: str = Field(..., min_length=1, max_length=128)
+
+    @model_validator(mode="after")
+    def check_email_or_identifier(self):
+        if not self.email and not (self.identifier and self.identifier.strip()):
+            raise ValueError("Please provide an email address or phone number.")
+        return self
+
+
+class ForgotPasswordRequest(BaseModel):
+    identifier: str = Field(..., min_length=3, max_length=255)
 
 
 class UserOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
     id: int
-    email: EmailStr
+    email: str
     full_name: str
     role: str
     is_active: bool

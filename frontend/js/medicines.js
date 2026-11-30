@@ -134,7 +134,7 @@ window.CareVaaniMedicines = (() => {
         confirmed_by_user: true,
         notes: "Confirmed by user",
       });
-      window.CareVaaniApp.toast("Dose confirmed as taken!");
+      window.CareVaaniApp.toast(window.CareVaaniLang.t("dose_confirmed", "Dose confirmed as taken!"));
       await loadAll();
     } catch (err) {
       window.CareVaaniApp.toast(err.message, true);
@@ -147,7 +147,7 @@ window.CareVaaniMedicines = (() => {
         schedule_id: scheduleId,
         delay_minutes: 15,
       });
-      window.CareVaaniApp.toast("Okay, we will remind you again in 15 minutes.");
+      window.CareVaaniApp.toast(window.CareVaaniLang.t("med_snoozed", "Okay, we will remind you again in 15 minutes."));
       await loadAll();
     } catch (err) {
       window.CareVaaniApp.toast(err.message, true);
@@ -182,7 +182,7 @@ window.CareVaaniMedicines = (() => {
   async function removeMedicine(medId) {
     try {
       await window.CareVaaniAPI.del(`/api/medicines/${medId}`);
-      window.CareVaaniApp.toast("Medicine removed.");
+      window.CareVaaniApp.toast(window.CareVaaniLang.t("med_removed", "Medicine removed."));
       await loadAll();
     } catch (err) {
       window.CareVaaniApp.toast(err.message, true);
@@ -213,10 +213,10 @@ window.CareVaaniMedicines = (() => {
         try {
           if (editId) {
             await window.CareVaaniAPI.put(`/api/medicines/${editId}`, payload);
-            window.CareVaaniApp.toast("Medicine updated.");
+            window.CareVaaniApp.toast(window.CareVaaniLang.t("med_updated", "Medicine updated."));
           } else {
             await window.CareVaaniAPI.post("/api/medicines", payload);
-            window.CareVaaniApp.toast("Medicine saved!");
+            window.CareVaaniApp.toast(window.CareVaaniLang.t("med_saved", "Medicine saved!"));
           }
           resetForm();
           await loadAll();

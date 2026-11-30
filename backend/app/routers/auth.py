@@ -16,23 +16,57 @@ from app.models.profile import Profile
 from app.models.task import Task
 from app.models.appointment import Appointment
 from app.models.user import User
-from app.schemas.user import TokenResponse, UserLogin, UserOut, UserRegister
+from app.schemas.user import (
+    ForgotPasswordRequest,
+    TokenResponse,
+    UserLogin,
+    UserOut,
+    UserRegister,
+)
 from app.security.authentication import create_access_token, get_current_user
 from app.security.password import hash_password, verify_password
 from app.services.audit_service import record_audit
+from app.services.proactive_sync import sync_user_proactive
 
 router = APIRouter(prefix="/api/auth", tags=["Authentication"])
 
 
 @router.post("/register", response_model=TokenResponse, status_code=status.HTTP_201_CREATED)
 def register(payload: UserRegister, db: Session = Depends(get_db)):
-    email = payload.email.lower().strip()
+    raw_contact = (payload.identifier or payload.email or payload.phone or "").strip()
+    phone_value = payload.phone.strip() if payload.phone else None
+
+    if "@" in raw_contact:
+        email = raw_contact.lower()
+    elif payload.email:
+        email = str(payload.email).lower().strip()
+    else:
+        digits = "".join(ch for ch in raw_contact if ch.isdigit())
+        if len(digits) < 7:
+            raise HTTPException(
+                status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+                detail="Please enter a valid email address or phone number (at least 7 digits).",
+            )
+        phone_value = raw_contact
+        email = f"phone_{digits}@phone.carevaani.org"
+
     existing = db.query(User).filter(User.email == email).first()
     if existing:
         raise HTTPException(
             status_code=status.HTTP_409_CONFLICT,
-            detail="An account with this email already exists.",
+            detail="An account with this email or phone number already exists.",
         )
+
+    if phone_value:
+        norm_digits = "".join(ch for ch in phone_value if ch.isdigit())
+        if norm_digits:
+            for prof in db.query(Profile).filter(Profile.phone.is_not(None)).all():
+                p_digits = "".join(ch for ch in (prof.phone or "") if ch.isdigit())
+                if p_digits and p_digits.endswith(norm_digits[-10:]):
+                    raise HTTPException(
+                        status_code=status.HTTP_409_CONFLICT,
+                        detail="An account with this phone number already exists.",
+                    )
 
     user = User(
         email=email,
@@ -48,13 +82,15 @@ def register(payload: UserRegister, db: Session = Depends(get_db)):
         Profile(
             user_id=user.id,
             preferred_language=payload.preferred_language,
-            phone=payload.phone,
+            phone=phone_value,
+            age=payload.age,
         )
     )
     db.add(HealthProfile(user_id=user.id))
     db.commit()
     db.refresh(user)
 
+    sync_user_proactive(db, user.id)
     record_audit(
         db,
         action="auth.register",
@@ -62,7 +98,7 @@ def register(payload: UserRegister, db: Session = Depends(get_db)):
         user_id=user.id,
         actor_user_id=user.id,
         resource_id=str(user.id),
-        details=f"Registered {user.role} account",
+        details=f"Registered {user.role} account ({payload.preferred_language})",
     )
 
     token = create_access_token(user_id=user.id, role=user.role)
@@ -71,12 +107,26 @@ def register(payload: UserRegister, db: Session = Depends(get_db)):
 
 @router.post("/login", response_model=TokenResponse)
 def login(payload: UserLogin, db: Session = Depends(get_db)):
-    email = payload.email.lower().strip()
-    user = db.query(User).filter(User.email == email).first()
+    raw_id = (payload.identifier or payload.email or "").strip()
+    user = None
+    if "@" in raw_id:
+        user = db.query(User).filter(User.email == raw_id.lower()).first()
+    else:
+        normalized_digits = "".join(ch for ch in raw_id if ch.isdigit())
+        profiles = db.query(Profile).filter(Profile.phone.is_not(None)).all()
+        for prof in profiles:
+            prof_digits = "".join(ch for ch in (prof.phone or "") if ch.isdigit())
+            if prof.phone and (
+                prof.phone.strip() == raw_id
+                or (normalized_digits and prof_digits.endswith(normalized_digits[-10:]))
+            ):
+                user = db.query(User).filter(User.id == prof.user_id).first()
+                break
+
     if not user or not verify_password(payload.password, user.hashed_password):
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Incorrect email or password.",
+            detail="Incorrect email/phone or password.",
         )
     if not user.is_active:
         raise HTTPException(
@@ -84,8 +134,35 @@ def login(payload: UserLogin, db: Session = Depends(get_db)):
             detail="Account is deactivated.",
         )
 
+    sync_user_proactive(db, user.id)
     token = create_access_token(user_id=user.id, role=user.role)
     return TokenResponse(access_token=token, user=UserOut.model_validate(user))
+
+
+@router.post("/forgot-password")
+def forgot_password(payload: ForgotPasswordRequest, db: Session = Depends(get_db)):
+    """Record password reset request cleanly without disclosing account existence."""
+    raw_id = payload.identifier.strip()
+    user = None
+    if "@" in raw_id:
+        user = db.query(User).filter(User.email == raw_id.lower()).first()
+    if user:
+        record_audit(
+            db,
+            action="auth.password_reset_requested",
+            resource_type="user",
+            user_id=user.id,
+            actor_user_id=user.id,
+            resource_id=str(user.id),
+            details="User requested password recovery assistance",
+        )
+    return {
+        "status": "recorded",
+        "message": (
+            "If an account matches those details, a password recovery request has been logged. "
+            "In local/demo mode, please ask your family caregiver or create a new account if needed."
+        ),
+    }
 
 
 @router.get("/me", response_model=UserOut)
@@ -197,6 +274,7 @@ def demo_login(role: str = "elder", db: Session = Depends(get_db)):
         db.commit()
         db.refresh(user)
 
+    sync_user_proactive(db, user.id)
     token = create_access_token(user_id=user.id, role=user.role)
     return TokenResponse(access_token=token, user=UserOut.model_validate(user))
 

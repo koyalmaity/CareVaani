@@ -68,6 +68,9 @@ def update_my_profile(
 
     db.commit()
     db.refresh(profile)
+    if payload.preferred_language is not None:
+        from app.services.proactive_sync import sync_user_proactive
+        sync_user_proactive(db, current_user.id)
     return profile
 
 

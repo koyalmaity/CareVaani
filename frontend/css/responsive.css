@@ -1,28 +1,93 @@
-/* Responsive layout for tablets and smartphones */
+/* Responsive layout: Mobile fixed bottom navigation bar + single-screen fit */
 
 @media (max-width: 960px) {
-  .home-grid,
   .two-col-grid {
     grid-template-columns: 1fr;
   }
-
-  .main-nav {
-    grid-template-columns: repeat(2, 1fr);
-  }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 768px) {
   .app-header {
-    padding: 14px 16px;
+    padding: 10px 14px;
   }
 
-  .container {
-    padding: 14px;
+  .brand-tagline {
+    display: none;
+  }
+
+  /* Fixed bottom navigation bar on mobile */
+  .main-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 900;
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding: 6px 8px;
+    gap: 6px;
+    border-bottom: none;
+    border-top: 2px solid var(--border);
+    box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.08);
+  }
+
+  .nav-btn {
+    flex: 0 0 auto;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 82px;
+    min-height: 58px;
+    padding: 6px 8px;
+    font-size: 0.72rem;
+  }
+
+  .nav-icon {
+    font-size: 1.2rem;
+  }
+
+  .workspace {
+    padding: 12px 14px 84px;
   }
 
   .mic-button {
-    width: 175px;
-    height: 175px;
+    width: 152px;
+    height: 152px;
+  }
+
+  .mic-icon {
+    font-size: 3rem;
+  }
+
+  .compact-transcript {
+    max-height: 135px;
+  }
+}
+
+@media (max-width: 560px) {
+  .auth-wrapper {
+    padding: 12px;
+    align-items: flex-start;
+  }
+
+  .auth-card {
+    padding: 16px !important;
+  }
+
+  .lang-choice-row,
+  .two-col-mini {
+    grid-template-columns: 1fr;
+  }
+
+  .lang-cards-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .lang-card {
+    flex-direction: row;
+    justify-content: space-between;
+    min-height: 52px;
+    padding: 8px 14px;
   }
 
   .chat-input-row {
@@ -32,9 +97,47 @@
   .big-select {
     width: 100%;
   }
+}
 
-  .lang-choice-row {
-    grid-template-columns: 1fr;
+@media (max-height: 760px) and (min-width: 561px) {
+  .auth-wrapper {
+    padding: 8px 16px;
+  }
+
+  .auth-card {
+    padding: 14px 20px !important;
+  }
+
+  .auth-logo {
+    height: 42px;
+  }
+
+  .auth-hero {
+    margin-bottom: 6px;
+  }
+
+  .lang-card {
+    min-height: 58px;
+    padding: 6px 4px;
   }
 }
 
+@media (max-height: 760px) and (min-width: 769px) {
+  .workspace {
+    padding: 10px 20px;
+  }
+
+  .mic-button {
+    width: 134px;
+    height: 134px;
+  }
+
+  .mic-icon {
+    font-size: 2.9rem;
+  }
+
+  .compact-transcript {
+    min-height: 64px;
+    max-height: 105px;
+  }
+}

@@ -55,7 +55,7 @@ window.CareVaaniAppointments = (() => {
   async function markCompleted(id) {
     try {
       await window.CareVaaniAPI.put(`/api/appointments/${id}`, { status: "completed" });
-      window.CareVaaniApp.toast("Appointment marked completed.");
+      window.CareVaaniApp.toast(window.CareVaaniLang.t("appt_completed", "Appointment marked completed."));
       await loadAll();
     } catch (err) {
       window.CareVaaniApp.toast(err.message, true);
@@ -65,7 +65,7 @@ window.CareVaaniAppointments = (() => {
   async function deleteAppointment(id) {
     try {
       await window.CareVaaniAPI.del(`/api/appointments/${id}`);
-      window.CareVaaniApp.toast("Appointment deleted.");
+      window.CareVaaniApp.toast(window.CareVaaniLang.t("appt_deleted", "Appointment deleted."));
       await loadAll();
     } catch (err) {
       window.CareVaaniApp.toast(err.message, true);
@@ -113,10 +113,10 @@ window.CareVaaniAppointments = (() => {
         try {
           if (editId) {
             await window.CareVaaniAPI.put(`/api/appointments/${editId}`, payload);
-            window.CareVaaniApp.toast("Appointment updated!");
+            window.CareVaaniApp.toast(window.CareVaaniLang.t("appt_updated", "Appointment updated!"));
           } else {
             await window.CareVaaniAPI.post("/api/appointments", payload);
-            window.CareVaaniApp.toast("Appointment saved!");
+            window.CareVaaniApp.toast(window.CareVaaniLang.t("appt_saved", "Appointment saved!"));
           }
           resetForm();
           await loadAll();

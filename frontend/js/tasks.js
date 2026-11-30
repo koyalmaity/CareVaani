@@ -83,7 +83,7 @@ window.CareVaaniTasks = (() => {
   async function completeTask(id) {
     try {
       await window.CareVaaniAPI.post(`/api/tasks/${id}/complete`, {});
-      window.CareVaaniApp.toast("Task marked completed!");
+      window.CareVaaniApp.toast(window.CareVaaniLang.t("task_completed", "Task marked completed!"));
       await loadAll();
     } catch (err) {
       window.CareVaaniApp.toast(err.message, true);
@@ -93,7 +93,7 @@ window.CareVaaniTasks = (() => {
   async function deleteTask(id) {
     try {
       await window.CareVaaniAPI.del(`/api/tasks/${id}`);
-      window.CareVaaniApp.toast("Task deleted.");
+      window.CareVaaniApp.toast(window.CareVaaniLang.t("task_deleted", "Task deleted."));
       await loadAll();
     } catch (err) {
       window.CareVaaniApp.toast(err.message, true);
@@ -137,10 +137,10 @@ window.CareVaaniTasks = (() => {
         try {
           if (editId) {
             await window.CareVaaniAPI.put(`/api/tasks/${editId}`, payload);
-            window.CareVaaniApp.toast("Task updated!");
+            window.CareVaaniApp.toast(window.CareVaaniLang.t("task_updated", "Task updated!"));
           } else {
             await window.CareVaaniAPI.post("/api/tasks", payload);
-            window.CareVaaniApp.toast("Task added!");
+            window.CareVaaniApp.toast(window.CareVaaniLang.t("task_added", "Task added!"));
           }
           resetForm();
           await loadAll();

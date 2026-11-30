@@ -15,6 +15,8 @@ from sqlalchemy.pool import StaticPool
 TEST_DB_URL = os.getenv("TEST_DATABASE_URL", "sqlite:///:memory:")
 os.environ["DATABASE_URL"] = TEST_DB_URL
 os.environ["ENABLE_SCHEDULER"] = "false"
+os.environ["CV_STT_PROVIDER"] = "mock"
+os.environ["CV_TTS_PROVIDER"] = "mock"
 
 import sys
 

@@ -33,6 +33,12 @@ services:
       TWILIO_PHONE_NUMBER: ${TWILIO_PHONE_NUMBER:-}
       ENVIRONMENT: ${ENVIRONMENT:-development}
       FRONTEND_ORIGINS: ${FRONTEND_ORIGINS:-http://localhost:3000,http://localhost:8000,http://127.0.0.1:3000,http://127.0.0.1:8000}
+      CV_STT_PROVIDER: ${CV_STT_PROVIDER:-whisper}
+      CV_WHISPER_MODEL: ${CV_WHISPER_MODEL:-small}
+      CV_WHISPER_COMPUTE: ${CV_WHISPER_COMPUTE:-int8}
+      CV_TTS_PROVIDER: ${CV_TTS_PROVIDER:-gtts}
+      CV_SLOW_SPEECH: ${CV_SLOW_SPEECH:-false}
+      CV_DEFAULT_LANG: ${CV_DEFAULT_LANG:-hi}
     ports:
       - "8000:8000"
     healthcheck:
